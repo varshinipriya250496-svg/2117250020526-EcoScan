@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoScan AI | Smart Waste Sorting</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-icon">♻</span><span>EcoScan <b>AI</b></span></a>
+  <span class="status"><i></i> Smart waste assistant</span>
+</header>
+<main class="container">
+  <section class="intro">
+    <p class="eyebrow">SMART WASTE IDENTIFICATION</p>
+    <h1>Sort waste.<br><span>Make a difference.</span></h1>
+    <p class="sub">Scan an item to learn its waste category and the recommended disposal route.</p>
+  </section>
+
+  <section class="workspace">
+    <div class="camera-card">
+      <div class="card-heading"><div><p class="eyebrow">LIVE SCANNER</p><h2>Scan your item</h2></div><span class="live-pill">CAMERA</span></div>
+      <div class="camera-stage">
+        <video id="camera" autoplay playsinline muted></video>
+        <canvas id="captureCanvas" hidden></canvas>
+        <div id="cameraPlaceholder" class="camera-placeholder"><div class="camera-symbol">▣</div><b>Your camera preview</b><small>Allow camera access to begin scanning</small></div>
+        <div class="scan-corners"></div>
+      </div>
+      <div class="camera-actions">
+        <button class="button button-primary" id="startCamera">Start camera</button>
+        <button class="button button-dark" id="scanButton" disabled>Scan item</button>
+        <button class="button button-outline" id="resetButton">↻ Reset</button>
+      </div>
+      <p class="hint" id="cameraMessage">Camera access is requested only when you press Start camera.</p>
+    </div>
+
+    <aside class="result-card">
+      <p class="eyebrow">SCAN RESULT</p>
+      <div id="emptyResult" class="empty-result"><div class="empty-icon">♻</div><h2>Waiting for a scan</h2><p>Your detected item and sorting instructions will appear here.</p></div>
+      <div id="result" hidden>
+        <div class="result-label">DETECTED ITEM</div>
+        <h2 id="itemName">—</h2>
+        <div class="confidence-row"><span>Model confidence</span><b id="confidence">—</b></div>
+        <div class="meter"><span id="confidenceBar"></span></div>
+        <div id="binPanel" class="bin-panel">
+          <div class="bin-icon">▤</div><div><small>RECOMMENDED DISPOSAL</small><h3 id="binName">—</h3><p id="category">—</p></div>
+        </div>
+        <p class="tip" id="tip"></p>
+        <button class="button button-primary full" id="speakButton">🔊 Hear result</button>
+      </div>
+      <div class="divider"></div>
+      <div class="language-row"><label for="language">Voice language</label><select id="language"><option value="en-IN">English</option><option value="ta-IN">தமிழ் (Tamil)</option></select></div>
+    </aside>
+  </section>
+
+  <section class="bottom-grid">
+    <div class="info-card"><span>01</span><h3>Scan one item</h3><p>Place one waste item clearly in the camera view.</p></div>
+    <div class="info-card"><span>02</span><h3>Check the result</h3><p>Review the predicted category and disposal tip.</p></div>
+    <div class="info-card"><span>03</span><h3>Reset and repeat</h3><p>Press Reset before scanning the next item.</p></div>
+  </section>
+  <p class="footer-note">EcoScan AI · Follow your local waste collection guidelines. Bin colours can vary by location.</p>
+</main>
+<script src="/js/app.js"></script>
+</body>
+</html>
